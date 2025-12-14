@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Data Analyzer</title>
+
+    <!-- Fonte -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <h1>📊 Data Analyzer</h1>
+
+    <!-- Upload -->
+    <div class="card">
+        <input type="file" id="file" />
+        <button id="btnUpload">Carregar arquivo</button>
+    </div>
+
+
+    <div class="card">
+        <button id="btnExportJSON">Exportar JSON</button>
+        <button id="btnExportCSV">Exportar CSV</button>
+    </div>
+
+
+    <div class="card">
+        <h3>Preview dos dados</h3>
+        <div class="table-wrapper">
+            <table id="previewTable"></table>
+        </div>
+    </div>
+
+
+
+    <!-- Controles -->
+    <div class="card" id="controls" hidden>
+        <select id="column"></select>
+
+        <select id="rule">
+            <option value="count">Contar registros</option>
+            <option value="unique">Valores únicos</option>
+            <option value="frequency">Frequência</option>
+        </select>
+
+        <label class="lgpd">
+            <input type="checkbox" id="lgpd" />
+            Marcar coluna como sensível (LGPD)
+        </label>
+
+
+        <button id="btnAnalyze">Analisar</button>
+    </div>
+
+    <!-- Resultado -->
+    <div class="card">
+        <pre id="output">Nenhuma análise realizada ainda.</pre>
+    </div>
+
+    <!-- Gráfico -->
+    <div class="card">
+        <canvas id="chart"></canvas>
+    </div>
+
+    <div class="sidebar">
+        <h3>Histórico</h3>
+        <ul id="history"></ul>
+    </div>
+
+    <!-- Libs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- App -->
+    <script src="app.js"></script>
+
+</body>
+
+</html>

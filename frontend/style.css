@@ -1,0 +1,247 @@
+/* =========================
+   RESET & BASE
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-main: #0b1020;
+  --bg-card: #111827;
+  --bg-soft: #020617;
+
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --radius: 14px;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, #111827, #020617);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 40px;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+body > * {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+h1 {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+  letter-spacing: -0.03em;
+}
+
+h1::after {
+  content: " análise de dados flexível";
+  font-size: 1rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 6px;
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.04),
+    rgba(255,255,255,0.01)
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 25px;
+  backdrop-filter: blur(6px);
+}
+
+/* =========================
+   INPUTS & BUTTONS
+========================= */
+input[type="file"] {
+  display: block;
+  margin-bottom: 15px;
+  color: var(--text-muted);
+}
+
+select {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--text-main);
+  outline: none;
+  min-width: 220px;
+}
+
+select:focus {
+  border-color: var(--primary);
+}
+
+button {
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(99,102,241,0.35);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* =========================
+   CONTROLS
+========================= */
+#controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+/* =========================
+   OUTPUT
+========================= */
+pre {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 20px;
+  max-height: 280px;
+  overflow: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* =========================
+   CHART
+========================= */
+canvas {
+  margin-top: 30px;
+  background: var(--bg-soft);
+  border-radius: var(--radius);
+  padding: 15px;
+  border: 1px solid var(--border);
+}
+
+/* =========================
+   FOOTER FEELING
+========================= */
+body::after {
+  content: "Data Analyzer • local • seguro • flexível";
+  display: block;
+  text-align: center;
+  margin-top: 60px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.sidebar {
+  position: fixed;
+  right: 30px;
+  top: 100px;
+  width: 260px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.sidebar li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.sidebar li:hover {
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.lgpd {
+  color: #fca5a5;
+  font-size: 0.85rem;
+}
+
+.loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* =========================
+   PREVIEW TABLE
+========================= */
+.table-wrapper {
+  overflow-x: auto;
+  max-height: 300px;
+  border-radius: var(--radius);
+}
+
+#previewTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+#previewTable thead {
+  background: rgba(255, 255, 255, 0.05);
+  position: sticky;
+  top: 0;
+}
+
+#previewTable th,
+#previewTable td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+#previewTable th {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+#previewTable td {
+  color: var(--text-muted);
+}
+
+#previewTable tr:hover td {
+  background: rgba(99, 102, 241, 0.08);
+}
+
+#previewTable tr:hover td {
+  background: rgba(99, 102, 241, 0.08);
+}
+
