@@ -14,68 +14,147 @@
 
 <body>
 
-    <h1>📊 Data Analyzer</h1>
+<main class="app">
 
-    <!-- Upload -->
-    <div class="card">
-        <input type="file" id="file" />
-        <button id="btnUpload">Carregar arquivo</button>
+    <!-- Header -->
+    <header class="hero">
+        <h1>📊 Data Analyzer</h1>
+        <p class="hero-description">
+            Faça upload de planilhas, visualize os dados e gere análises em segundos.
+        </p>
+    </header>
+
+    <div class="layout">
+
+        <!-- Conteúdo Principal -->
+        <section class="content">
+
+            <!-- Upload -->
+            <section class="card">
+                <h2>Importar Arquivo</h2>
+
+                <div class="upload-area">
+                    <input
+                        type="file"
+                        id="file"
+                        aria-label="Selecionar arquivo"
+                    />
+
+                    <button id="btnUpload">
+                        Carregar arquivo
+                    </button>
+                </div>
+            </section>
+
+            <!-- Exportação -->
+            <section class="card">
+                <h2>Exportação</h2>
+
+                <div class="actions">
+                    <button id="btnExportJSON">
+                        Exportar JSON
+                    </button>
+
+                    <button id="btnExportCSV">
+                        Exportar CSV
+                    </button>
+                </div>
+            </section>
+
+            <!-- Preview -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>Preview dos Dados</h2>
+                </div>
+
+                <div class="table-wrapper">
+                    <table id="previewTable"></table>
+                </div>
+            </section>
+
+            <!-- Controles -->
+            <section class="card" id="controls" hidden>
+                <h2>Análise</h2>
+
+                <div class="controls-grid">
+
+                    <div class="field">
+                        <label for="column">
+                            Coluna
+                        </label>
+
+                        <select id="column"></select>
+                    </div>
+
+                    <div class="field">
+                        <label for="rule">
+                            Tipo de análise
+                        </label>
+
+                        <select id="rule">
+                            <option value="count">
+                                Contar registros
+                            </option>
+
+                            <option value="unique">
+                                Valores únicos
+                            </option>
+
+                            <option value="frequency">
+                                Frequência
+                            </option>
+                        </select>
+                    </div>
+
+                    <label class="lgpd">
+                        <input type="checkbox" id="lgpd" />
+                        Marcar coluna como sensível (LGPD)
+                    </label>
+
+                    <button id="btnAnalyze">
+                        Analisar
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- Resultado -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>Resultado</h2>
+                </div>
+
+                <pre id="output">
+                    Nenhuma análise realizada ainda.
+                </pre>
+            </section>
+
+            <!-- Gráfico -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>Visualização</h2>
+                </div>
+
+                <canvas id="chart"></canvas>
+            </section>
+
+        </section>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3>Histórico</h3>
+
+            <ul id="history"></ul>
+        </aside>
+
     </div>
 
+</main>
 
-    <div class="card">
-        <button id="btnExportJSON">Exportar JSON</button>
-        <button id="btnExportCSV">Exportar CSV</button>
-    </div>
-
-
-    <div class="card">
-        <h3>Preview dos dados</h3>
-        <div class="table-wrapper">
-            <table id="previewTable"></table>
-        </div>
-    </div>
-
-
-
-    <!-- Controles -->
-    <div class="card" id="controls" hidden>
-        <select id="column"></select>
-
-        <select id="rule">
-            <option value="count">Contar registros</option>
-            <option value="unique">Valores únicos</option>
-            <option value="frequency">Frequência</option>
-        </select>
-
-        <label class="lgpd">
-            <input type="checkbox" id="lgpd" />
-            Marcar coluna como sensível (LGPD)
-        </label>
-
-
-        <button id="btnAnalyze">Analisar</button>
-    </div>
-
-    <!-- Resultado -->
-    <div class="card">
-        <pre id="output">Nenhuma análise realizada ainda.</pre>
-    </div>
-
-    <!-- Gráfico -->
-    <div class="card">
-        <canvas id="chart"></canvas>
-    </div>
-
-    <div class="sidebar">
-        <h3>Histórico</h3>
-        <ul id="history"></ul>
-    </div>
-
-    <!-- Libs -->
+    <!-- Bibliotecas -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- App -->
+    
+    <!-- Aplicação -->
     <script src="app.js"></script>
 
 </body>
